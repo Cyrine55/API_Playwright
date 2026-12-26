@@ -1,19 +1,11 @@
-import { test, expect } from '@playwright/test'
-import { addBook, getToken } from '../utils/booking.helper';
+import { test, expect } from '../utils/fixtures'
 import { defaultBooking } from '../utils/booking.data';
 
 
 test.describe('PATCH METHOD', () => {
 
 
-    test('patch', async ({ request }) => {
-
-    const token=await getToken(request);
-
-
-
-        const bookid=await addBook(request,defaultBooking)
-        
+    test('patch', async ({ request ,bookid,token}) => {
 
         const newfirstname = {
             firstname: "newnew"
