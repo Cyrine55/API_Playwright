@@ -1,10 +1,11 @@
 import { expect, APIRequestContext } from '@playwright/test'
-export async function getToken(request: APIRequestContext) {
-
-   const auth = {
-    username: process.env.API_USERNAME,
-    password: process.env.API_PASSWORD
-}
+export async function getToken(request: APIRequestContext): Promise<string> {
+    const username = process.env.API_USERNAME;
+    const password = process.env.API_PASSWORD;
+    if (!username || !password) {
+        throw new Error('API_USERNAME et API_PASSWORD doivent être définis (fichier .env ou secrets CI)');
+    }
+    const auth = { username, password };
     const tokenreq = await request.post('/auth', { data: auth })
     expect(tokenreq.status()).toBe(200);
 
@@ -15,7 +16,7 @@ export async function getToken(request: APIRequestContext) {
 }
 
 
-export async function addBook(request:APIRequestContext,booking:Object){
+export async function addBook(request:APIRequestContext,booking:object): Promise<number>{
 const bookreq= await request.post('/booking',{data:booking});
 
 expect (bookreq.status()).toBe(200);

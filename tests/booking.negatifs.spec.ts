@@ -1,4 +1,4 @@
-import { test, expect, request } from '@playwright/test'
+import { test, expect } from '@playwright/test'
 import { defaultBooking } from '../utils/booking.data';
 import { addBook , deletebook,getToken} from '../utils/booking.helper';
 
